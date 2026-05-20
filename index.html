@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Embrace — Desenvolvimento Infantojuvenil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --rose:    #C8607A;
+  --rose-lt: #E8A0B0;
+  --rose-p:  #F9EEF1;
+  --slate:   #5B7A8C;
+  --slate-lt:#9BBCCC;
+  --slate-p: #EEF4F7;
+  --sand:    #F5F0EA;
+  --parchm:  #FAF7F4;
+  --ink:     #1E2430;
+  --ink-60:  rgba(30,36,48,.6);
+  --ink-30:  rgba(30,36,48,.3);
+  --white:   #FFFFFF;
+  --gold:    #C8A96E;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--parchm);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--rose);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9999;
+  transition: transform .15s ease, background .2s;
+  transform: translate(-50%,-50%);
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--rose);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 9998;
+  transition: transform .4s ease, width .3s, height .3s, border-color .2s;
+  transform: translate(-50%,-50%);
+  opacity: .5;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--sand); }
+::-webkit-scrollbar-thumb { background: var(--rose-lt); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6%;
+  height: 80px;
+  transition: background .4s, box-shadow .4s;
+}
+nav.scrolled {
+  background: rgba(250,247,244,.94);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 var(--ink-30);
+}
+.nav-logo {
+  display: flex; flex-direction: column; line-height: 1;
+}
+.nav-logo-top {
+  font-family: 'Jost', sans-serif;
+  font-size: 9px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--slate); font-weight: 400;
+}
+.nav-logo-main {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 500; color: var(--ink);
+  letter-spacing: .5px;
+}
+.nav-logo-sub {
+  font-size: 8px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--rose); font-weight: 300; margin-top: 1px;
+}
+.nav-links {
+  display: flex; gap: 40px; align-items: center;
+}
+.nav-links a {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink-60); text-decoration: none; font-weight: 400;
+  transition: color .2s;
+  position: relative;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--rose);
+  transform: scaleX(0); transition: transform .3s;
+}
+.nav-links a:hover { color: var(--rose); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-cta {
+  font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--white) !important; background: var(--rose);
+  padding: 12px 28px; font-weight: 500;
+  border-radius: 0; text-decoration: none;
+  transition: background .25s, transform .25s;
+}
+.nav-cta:hover { background: var(--ink) !important; transform: none; }
+.nav-cta::after { display: none !important; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative; overflow: hidden;
+}
+
+.hero-left {
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 140px 6% 80px 6%;
+  position: relative; z-index: 2;
+}
+
+.hero-eyebrow {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 36px;
+}
+.hero-eyebrow-line {
+  width: 40px; height: 1px; background: var(--rose);
+}
+.hero-eyebrow-text {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--rose); font-weight: 400;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(48px, 5.5vw, 76px);
+  font-weight: 300; line-height: 1.1;
+  color: var(--ink); margin-bottom: 28px;
+}
+.hero h1 em {
+  font-style: italic; color: var(--rose);
+}
+.hero h1 strong {
+  font-weight: 500;
+}
+
+.hero-desc {
+  font-size: 15px; line-height: 1.8; font-weight: 300;
+  color: var(--ink-60); max-width: 420px; margin-bottom: 52px;
+  letter-spacing: .2px;
+}
+
+.hero-actions {
+  display: flex; align-items: center; gap: 36px;
+}
+
+.btn-main {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: var(--rose); color: var(--white);
+  padding: 18px 36px; font-size: 11px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  text-decoration: none; font-weight: 500;
+  transition: background .25s, transform .25s;
+  position: relative; overflow: hidden;
+}
+.btn-main::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--ink);
+  transform: translateX(-101%);
+  transition: transform .35s cubic-bezier(.77,0,.18,1);
+}
+.btn-main:hover::before { transform: translateX(0); }
+.btn-main span { position: relative; z-index: 1; }
+.btn-main svg { position: relative; z-index: 1; flex-shrink: 0; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink-60); text-decoration: none; font-weight: 400;
+  transition: color .2s;
+}
+.btn-ghost:hover { color: var(--rose); }
+.btn-ghost svg { transition: transform .25s; }
+.btn-ghost:hover svg { transform: translateX(4px); }
+
+.hero-nums {
+  display: flex; gap: 40px; margin-top: 72px;
+  padding-top: 40px; border-top: 1px solid var(--ink-30);
+}
+.hero-num strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px; font-weight: 400; color: var(--ink);
+  display: block; line-height: 1;
+}
+.hero-num span {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink-60); font-weight: 400; display: block; margin-top: 6px;
+}
+
+/* HERO RIGHT */
+.hero-right {
+  position: relative; overflow: hidden;
+}
+.hero-right-inner {
+  position: absolute; inset: 0;
+  background: var(--slate-p);
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-illustration {
+  position: relative; width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* big decorative circle */
+.hero-circle {
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+  box-shadow: 0 32px 80px rgba(91,122,140,.15);
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-circle-inner {
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  border: 1px solid var(--rose-lt);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 8px;
+  text-align: center; padding: 40px;
+}
+.hero-circle svg.logo-heart { width: 80px; height: 80px; }
+.hero-circle-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400; color: var(--slate);
+  letter-spacing: .5px;
+}
+.hero-circle-sub {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--rose); font-weight: 400;
+}
+
+/* floating cards on hero */
+.hero-float {
+  position: absolute;
+  background: white;
+  padding: 18px 24px;
+  box-shadow: 0 12px 40px rgba(30,36,48,.1);
+  border-left: 3px solid var(--rose);
+  min-width: 180px;
+}
+.hero-float-label {
+  font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--rose); font-weight: 400; margin-bottom: 6px;
+}
+.hero-float-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 400; color: var(--ink);
+}
+.float-1 { top: 22%; left: 6%; animation: hov 4s ease-in-out infinite; }
+.float-2 { bottom: 28%; right: 6%; animation: hov 4s 2s ease-in-out infinite; }
+
+/* decorative rings */
+.deco-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid;
+  opacity: .18;
+}
+.ring-1 { width: 520px; height: 520px; border-color: var(--slate); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.ring-2 { width: 620px; height: 620px; border-color: var(--rose); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+@keyframes hov {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* ─── DIVIDER ─── */
+.divider {
+  display: flex; align-items: center; gap: 24px;
+  padding: 0 6%; margin: 16px 0;
+}
+.div-line { flex: 1; height: 1px; background: var(--ink-30); }
+.div-icon { color: var(--rose); font-size: 18px; }
+
+/* ─── SERVICES ─── */
+.services {
+  padding: 120px 6%;
+  background: var(--white);
+}
+.section-head {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+  align-items: end; margin-bottom: 80px;
+}
+.section-kicker {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 20px;
+}
+.kicker-line { width: 32px; height: 1px; background: var(--rose); }
+.kicker-text {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--rose); font-weight: 400;
+}
+.section-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 300; color: var(--ink); line-height: 1.15;
+}
+.section-head h2 em { font-style: italic; }
+.section-head p {
+  font-size: 15px; line-height: 1.8; font-weight: 300;
+  color: var(--ink-60); align-self: end;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--ink-30);
+}
+.service-item {
+  padding: 40px 32px;
+  border-right: 1px solid var(--ink-30);
+  border-bottom: 1px solid var(--ink-30);
+  position: relative; overflow: hidden;
+  transition: background .3s;
+  cursor: none;
+}
+.service-item:nth-child(4n) { border-right: none; }
+.service-item:nth-child(n+5) { border-bottom: none; }
+.service-item:nth-child(5), .service-item:nth-child(6), .service-item:nth-child(7) { border-bottom: 1px solid var(--ink-30); }
+.service-item:last-child { border-bottom: none; }
+
+.service-item::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--rose);
+  transform: translateY(101%);
+  transition: transform .4s cubic-bezier(.77,0,.18,1);
+  z-index: 0;
+}
+.service-item:hover::before { transform: translateY(0); }
+.service-item:hover .svc-num,
+.service-item:hover .svc-name,
+.service-item:hover .svc-desc { color: white; }
+
+.svc-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px; color: var(--rose);
+  font-weight: 400; letter-spacing: 1px;
+  margin-bottom: 32px; display: block;
+  position: relative; z-index: 1;
+  transition: color .3s;
+}
+.svc-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400;
+  color: var(--ink); margin-bottom: 14px;
+  position: relative; z-index: 1; line-height: 1.2;
+  transition: color .3s;
+}
+.svc-desc {
+  font-size: 13px; line-height: 1.7; font-weight: 300;
+  color: var(--ink-60);
+  position: relative; z-index: 1;
+  transition: color .3s;
+}
+
+/* ─── ABOUT ─── */
+.about {
+  padding: 120px 6%;
+  background: var(--sand);
+  display: grid; grid-template-columns: 5fr 7fr; gap: 80px;
+  align-items: center;
+}
+.about-left { position: relative; }
+.about-img-wrap {
+  aspect-ratio: 3/4;
+  background: var(--slate-p);
+  position: relative;
+  overflow: hidden;
+}
+.about-img-inner {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 20px;
+}
+.about-heart-svg { width: 100px; height: 100px; }
+.about-img-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px; font-weight: 400; color: var(--slate);
+  letter-spacing: .5px; text-align: center; padding: 0 24px;
+}
+.about-badge {
+  position: absolute; right: -28px; bottom: 48px;
+  background: var(--rose);
+  color: white; padding: 28px 24px; text-align: center;
+  box-shadow: 0 16px 48px rgba(200,96,122,.35);
+}
+.about-badge strong {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 42px; font-weight: 300; display: block; line-height: 1;
+}
+.about-badge span {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 400; opacity: .85;
+}
+
+.about-right {}
+.about-right h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 3.5vw, 48px);
+  font-weight: 300; color: var(--ink); line-height: 1.15;
+  margin-bottom: 28px;
+}
+.about-right h2 em { font-style: italic; }
+.about-right p {
+  font-size: 15px; line-height: 1.9; font-weight: 300;
+  color: var(--ink-60); margin-bottom: 20px;
+}
+.about-values {
+  margin-top: 48px; display: flex; flex-direction: column; gap: 0;
+  border-top: 1px solid var(--ink-30);
+}
+.about-val {
+  display: flex; align-items: flex-start; gap: 24px;
+  padding: 24px 0; border-bottom: 1px solid var(--ink-30);
+}
+.val-icon {
+  width: 40px; flex-shrink: 0; padding-top: 2px;
+}
+.val-icon svg { width: 20px; height: 20px; stroke: var(--rose); fill: none; stroke-width: 1.5; }
+.val-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 500; color: var(--ink); margin-bottom: 4px;
+}
+.val-desc {
+  font-size: 13px; line-height: 1.7; font-weight: 300; color: var(--ink-60);
+}
+
+/* ─── STEPS ─── */
+.steps {
+  padding: 120px 6%;
+  background: var(--ink);
+}
+.steps h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 54px);
+  font-weight: 300; color: var(--white); line-height: 1.15;
+  text-align: center; margin-bottom: 80px;
+}
+.steps h2 em { font-style: italic; color: var(--rose-lt); }
+.steps-grid {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 0; border: 1px solid rgba(255,255,255,.12);
+}
+.step {
+  padding: 48px 36px;
+  border-right: 1px solid rgba(255,255,255,.12);
+  position: relative;
+}
+.step:last-child { border-right: none; }
+.step-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 64px; font-weight: 300; color: rgba(255,255,255,.07);
+  position: absolute; top: 24px; right: 28px; line-height: 1;
+  pointer-events: none;
+}
+.step-dot {
+  width: 8px; height: 8px; background: var(--rose);
+  border-radius: 50%; margin-bottom: 28px;
+}
+.step-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400; color: var(--white);
+  margin-bottom: 14px;
+}
+.step-desc {
+  font-size: 13px; line-height: 1.8; font-weight: 300;
+  color: rgba(255,255,255,.5);
+}
+
+/* ─── CTA ─── */
+.cta {
+  padding: 140px 6%;
+  background: var(--rose-p);
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta::before {
+  content: '';
+  position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  border: 1px solid var(--rose-lt);
+  opacity: .4;
+}
+.cta::after {
+  content: '';
+  position: absolute; top: -100px; left: 50%; transform: translateX(-50%);
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  border: 1px solid var(--rose-lt);
+  opacity: .3;
+}
+.cta-inner { position: relative; z-index: 2; }
+.cta h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 5vw, 64px);
+  font-weight: 300; color: var(--ink); line-height: 1.15;
+  margin-bottom: 20px;
+}
+.cta h2 em { font-style: italic; }
+.cta p {
+  font-size: 16px; line-height: 1.8; font-weight: 300;
+  color: var(--ink-60); max-width: 480px; margin: 0 auto 52px;
+}
+.cta-btns {
+  display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;
+}
+
+/* ─── LOCATION ─── */
+.location {
+  padding: 120px 6%;
+  background: var(--white);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+  align-items: start;
+}
+.location h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 300; color: var(--ink);
+  line-height: 1.15; margin-bottom: 12px;
+}
+.location h2 em { font-style: italic; }
+.location-lead {
+  font-size: 15px; font-weight: 300; color: var(--ink-60);
+  line-height: 1.8; margin-bottom: 48px;
+}
+.loc-items { display: flex; flex-direction: column; gap: 0; }
+.loc-item {
+  display: flex; gap: 24px; align-items: flex-start;
+  padding: 24px 0; border-bottom: 1px solid var(--ink-30);
+}
+.loc-item:first-child { border-top: 1px solid var(--ink-30); }
+.loc-label {
+  font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--rose); font-weight: 400; min-width: 100px; margin-top: 2px;
+}
+.loc-val {
+  font-size: 15px; font-weight: 300; color: var(--ink); line-height: 1.6;
+}
+.loc-val a {
+  color: var(--rose); text-decoration: none;
+  transition: opacity .2s;
+}
+.loc-val a:hover { opacity: .7; }
+
+.map-box {
+  aspect-ratio: 1 / 1;
+  background: var(--slate-p);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 20px; position: relative; overflow: hidden;
+}
+.map-box::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 39px, rgba(91,122,140,.08) 39px, rgba(91,122,140,.08) 40px
+  ),
+  repeating-linear-gradient(
+    90deg, transparent, transparent 39px, rgba(91,122,140,.08) 39px, rgba(91,122,140,.08) 40px
+  );
+}
+.map-pin-wrap { position: relative; z-index: 1; text-align: center; }
+.map-pin-icon {
+  font-size: 52px; display: block; margin-bottom: 12px;
+  animation: hov 3s ease-in-out infinite;
+}
+.map-box p {
+  position: relative; z-index: 1;
+  font-size: 14px; color: var(--slate); text-align: center;
+  font-weight: 300; line-height: 1.6; padding: 0 24px;
+}
+.map-box a {
+  position: relative; z-index: 1;
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--slate); color: white;
+  padding: 14px 28px; font-size: 10px;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  text-decoration: none; font-weight: 400;
+  transition: background .25s;
+}
+.map-box a:hover { background: var(--ink); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink); color: rgba(255,255,255,.5);
+  padding: 80px 6% 36px;
+}
+.footer-top {
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 64px;
+  padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,.1);
+  margin-bottom: 32px;
+}
+.footer-brand p {
+  font-size: 13px; line-height: 1.8; font-weight: 300;
+  max-width: 300px; margin-top: 20px;
+}
+.footer-col h4 {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: white; font-weight: 500; margin-bottom: 20px;
+}
+.footer-col a {
+  display: block; color: rgba(255,255,255,.45); text-decoration: none;
+  font-size: 13px; font-weight: 300; padding: 5px 0;
+  transition: color .2s;
+}
+.footer-col a:hover { color: var(--rose-lt); }
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; letter-spacing: 1px; flex-wrap: wrap; gap: 12px;
+}
+.footer-heart { color: var(--rose); }
+
+/* ─── WA BUTTON ─── */
+.wa-btn {
+  position: fixed; bottom: 32px; right: 32px; z-index: 400;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #25D366; display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 8px 32px rgba(37,211,102,.45);
+  transition: transform .25s, box-shadow .25s;
+  animation: popIn .5s .8s both;
+}
+.wa-btn:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,.6); }
+.wa-btn svg { width: 30px; height: 30px; fill: white; }
+
+/* ─── REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─── ANIMATIONS ─── */
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.5); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 120px 5% 80px; }
+  nav { padding: 0 5%; }
+  .nav-links { display: none; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .service-item:nth-child(2n) { border-right: none; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .step:nth-child(2n) { border-right: none; }
+  .step:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.12); }
+  .about { grid-template-columns: 1fr; }
+  .about-badge { right: 0; }
+  .location { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; gap: 40px; }
+  .section-head { grid-template-columns: 1fr; gap: 24px; }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .service-item { border-right: none; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .step { border-right: none; border-bottom: 1px solid rgba(255,255,255,.12); }
+  .hero-nums { flex-wrap: wrap; gap: 24px; }
+  body { cursor: auto; }
+  .cursor, .cursor-ring { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cur"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    <span class="nav-logo-top">Clínica</span>
+    <span class="nav-logo-main">Embrace</span>
+    <span class="nav-logo-sub">Desenvolvimento Infantojuvenil</span>
+  </div>
+  <div class="nav-links">
+    <a href="#servicos">Serviços</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#localizacao">Localização</a>
+  </div>
+  <a href="https://wa.me/5592992218597" class="nav-cta">Agendar</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Manaus · Parque Dez</span>
+    </div>
+    <h1>
+      Cuidando do futuro<br>
+      com <em>amor</em><br>
+      e <strong>ciência</strong>
+    </h1>
+    <p class="hero-desc">
+      Suporte completo e multidisciplinar para o crescimento saudável da criança e do adolescente. Uma equipe integrada, um espaço acolhedor.
+    </p>
+    <div class="hero-actions">
+      <a href="https://wa.me/5592992218597" class="btn-main">
+        <span>Fale conosco</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#servicos" class="btn-ghost">
+        Ver serviços
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-nums">
+      <div class="hero-num">
+        <strong>7</strong>
+        <span>Especialidades</span>
+      </div>
+      <div class="hero-num">
+        <strong>100%</strong>
+        <span>Dedicação</span>
+      </div>
+      <div class="hero-num">
+        <strong>∞</strong>
+        <span>Cuidado</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-inner">
+      <div class="deco-ring ring-1"></div>
+      <div class="deco-ring ring-2"></div>
+
+      <div class="hero-float float-1">
+        <div class="hero-float-label">Abordagem</div>
+        <div class="hero-float-val">Multidisciplinar</div>
+      </div>
+
+      <div class="hero-circle">
+        <div class="hero-circle-inner">
+          <svg class="logo-heart" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- heart -->
+            <path d="M50 82 C50 82 18 62 18 38 C18 28 26 20 36 20 C42 20 47 23 50 27 C53 23 58 20 64 20 C74 20 82 28 82 38 C82 62 50 82 50 82Z" stroke="#C8A0B0" stroke-width="1.5" fill="rgba(200,160,176,.12)"/>
+            <!-- figures -->
+            <circle cx="38" cy="34" r="5" stroke="#6B8FA8" stroke-width="1.5"/>
+            <path d="M32 55 Q38 45 44 55" stroke="#6B8FA8" stroke-width="1.5" fill="none"/>
+            <circle cx="62" cy="34" r="4" stroke="#C8607A" stroke-width="1.5"/>
+            <path d="M56 55 Q62 46 68 55" stroke="#C8607A" stroke-width="1.5" fill="none"/>
+            <circle cx="50" cy="42" r="3.5" stroke="#C8A96E" stroke-width="1.5"/>
+          </svg>
+          <div class="hero-circle-text">Clínica Embrace</div>
+          <div class="hero-circle-sub">Desenvolvimento Infantojuvenil</div>
+        </div>
+      </div>
+
+      <div class="hero-float float-2">
+        <div class="hero-float-label">Localização</div>
+        <div class="hero-float-val">Parque Dez, Manaus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="servicos">
+  <div class="section-head reveal">
+    <div>
+      <div class="section-kicker">
+        <div class="kicker-line"></div>
+        <span class="kicker-text">Nossas especialidades</span>
+      </div>
+      <h2>Cuidado completo em<br>cada etapa do<br><em>desenvolvimento</em></h2>
+    </div>
+    <p>Uma equipe multidisciplinar integrada para oferecer o melhor acompanhamento. Cada especialidade dialoga com as demais para um cuidado verdadeiramente completo.</p>
+  </div>
+
+  <div class="services-grid reveal">
+    <div class="service-item">
+      <span class="svc-num">01</span>
+      <div class="svc-name">Terapia Ocupacional</div>
+      <div class="svc-desc">Promovemos a independência da criança nas atividades do dia a dia, potencializando habilidades motoras e cognitivas.</div>
+    </div>
+    <div class="service-item">
+      <span class="svc-num">02</span>
+      <div class="svc-name">Psicologia Infantil</div>
+      <div class="svc-desc">Acolhemos e trabalhamos as emoções, comportamentos e desafios do desenvolvimento psicológico.</div>
+    </div>
+    <div class="service-item">
+      <span class="svc-num">03</span>
+      <div class="svc-name">Fonoaudiologia</div>
+      <div class="svc-desc">Avaliação e tratamento de fala, linguagem, voz e audição, acompanhando cada fase do crescimento.</div>
+    </div>
+    <div class="service-item">
+      <span class="svc-num">04</span>
+      <div class="svc-name">Fisioterapia</div>
+      <div class="svc-desc">Reabilitação e prevenção de alterações motoras, promovendo autonomia e qualidade de vida.</div>
+    </div>
+    <div class="service-item">
+      <span class="svc-num">05</span>
+      <div class="svc-name">Neuropsico&shy;pedagogia</div>
+      <div class="svc-desc">Diagnóstico e intervenção nas dificuldades de aprendizagem, integrando neurociência e pedagogia.</div>
+    </div>
+    <div class="service-item">
+      <span class="svc-num">06</span>
+      <div class="svc-name">Nutrição Infantil</div>
+      <div class="svc-desc">Orientação especializada para crescimento saudável, bons hábitos alimentares e bem-estar.</div>
+    </div>
+    <div class="service-item">
+      <span class="svc-num">07</span>
+      <div class="svc-name">Musicoterapia</div>
+      <div class="svc-desc">A música como ferramenta terapêutica para estimular o desenvolvimento cognitivo, emocional e social.</div>
+    </div>
+    <div class="service-item" style="background: var(--sand); display:flex; align-items:center; justify-content:center;">
+      <div style="text-align:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--ink-60);font-weight:300;line-height:1.6;">
+          Uma equipe,<br><em style="color:var(--rose)">um propósito.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="about-left reveal">
+    <div class="about-img-wrap">
+      <div class="about-img-inner">
+        <svg class="about-heart-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 82 C50 82 18 62 18 38 C18 28 26 20 36 20 C42 20 47 23 50 27 C53 23 58 20 64 20 C74 20 82 28 82 38 C82 62 50 82 50 82Z" stroke="#C8A0B0" stroke-width="1.5" fill="rgba(200,160,176,.15)"/>
+          <circle cx="38" cy="34" r="5" stroke="#6B8FA8" stroke-width="1.5"/>
+          <path d="M32 55 Q38 45 44 55" stroke="#6B8FA8" stroke-width="1.5" fill="none"/>
+          <circle cx="62" cy="34" r="4" stroke="#C8607A" stroke-width="1.5"/>
+          <path d="M56 55 Q62 46 68 55" stroke="#C8607A" stroke-width="1.5" fill="none"/>
+          <circle cx="50" cy="42" r="3.5" stroke="#C8A96E" stroke-width="1.5"/>
+        </svg>
+        <div class="about-img-label">Um cantinho preparado<br>com todo amor</div>
+      </div>
+    </div>
+    <div class="about-badge">
+      <strong>Manaus</strong>
+      <span>Parque Dez · AM</span>
+    </div>
+  </div>
+
+  <div class="about-right reveal">
+    <div class="section-kicker" style="margin-bottom:20px">
+      <div class="kicker-line"></div>
+      <span class="kicker-text">Sobre a Embrace</span>
+    </div>
+    <h2>Sua família merece<br><em>o melhor cuidado</em></h2>
+    <p>Somos uma clínica multidisciplinar especializada em desenvolvimento infantojuvenil. Nossa missão é oferecer suporte completo às famílias, com amor, ciência e atenção genuinamente individualizada.</p>
+    <p>Cada profissional da nossa equipe é selecionado pela expertise e, principalmente, pelo carinho dedicado a cada paciente. Porque aqui, cuidar vai além da técnica.</p>
+
+    <div class="about-values">
+      <div class="about-val">
+        <div class="val-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <div>
+          <div class="val-title">Atendimento humanizado</div>
+          <div class="val-desc">Cada criança é única. Escuta ativa, respeito e presença em cada sessão.</div>
+        </div>
+      </div>
+      <div class="about-val">
+        <div class="val-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+        </div>
+        <div>
+          <div class="val-title">Equipe integrada</div>
+          <div class="val-desc">Nossas especialidades trabalham em conjunto para um cuidado mais completo e efetivo.</div>
+        </div>
+      </div>
+      <div class="about-val">
+        <div class="val-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div>
+          <div class="val-title">Família como parceira</div>
+          <div class="val-desc">Envolvemos os responsáveis em todo o processo terapêutico, porque o cuidado começa em casa.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="steps">
+  <h2 class="reveal">Como <em>começar</em> é simples</h2>
+  <div class="steps-grid reveal">
+    <div class="step">
+      <span class="step-n">01</span>
+      <div class="step-dot"></div>
+      <div class="step-name">Entre em contato</div>
+      <div class="step-desc">Fale conosco pelo WhatsApp, tire suas dúvidas e agende uma avaliação sem compromisso.</div>
+    </div>
+    <div class="step">
+      <span class="step-n">02</span>
+      <div class="step-dot"></div>
+      <div class="step-name">Avaliação inicial</div>
+      <div class="step-desc">Nossa equipe realiza uma avaliação completa e individualizada da criança.</div>
+    </div>
+    <div class="step">
+      <span class="step-n">03</span>
+      <div class="step-dot"></div>
+      <div class="step-name">Plano terapêutico</div>
+      <div class="step-desc">Desenvolvemos um plano personalizado para as necessidades específicas de cada paciente.</div>
+    </div>
+    <div class="step">
+      <span class="step-n">04</span>
+      <div class="step-dot"></div>
+      <div class="step-name">Acompanhamento</div>
+      <div class="step-desc">Monitoramos a evolução e ajustamos o tratamento para resultados cada vez melhores.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-inner reveal">
+    <div class="section-kicker" style="justify-content:center;margin-bottom:20px">
+      <div class="kicker-line"></div>
+      <span class="kicker-text">Pronto para começar?</span>
+      <div class="kicker-line"></div>
+    </div>
+    <h2>Agende uma avaliação<br><em>hoje mesmo</em></h2>
+    <p>Nossa equipe está pronta para receber você e sua família com todo o cuidado que vocês merecem.</p>
+    <div class="cta-btns">
+      <a href="https://wa.me/5592992218597" class="btn-main">
+        <span>Falar pelo WhatsApp</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="localizacao">
+  <div class="reveal">
+    <div class="section-kicker" style="margin-bottom:20px">
+      <div class="kicker-line"></div>
+      <span class="kicker-text">Venha nos visitar</span>
+    </div>
+    <h2>Estamos no coração<br>do <em>Parque Dez</em></h2>
+    <p class="location-lead">Um lugar preparado com amor para receber sua família. Venha nos conhecer e sentir o cuidado em cada detalhe.</p>
+    <div class="loc-items">
+      <div class="loc-item">
+        <div class="loc-label">Endereço</div>
+        <div class="loc-val">R. 24, 971 – Parque Dez de Novembro<br>Manaus – AM</div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-label">WhatsApp</div>
+        <div class="loc-val"><a href="https://wa.me/5592992218597">+55 92 99221-8597</a></div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-label">Instagram</div>
+        <div class="loc-val"><a href="https://instagram.com/embrace_desenvolvimento" target="_blank">@embrace_desenvolvimento</a></div>
+      </div>
+      <div class="loc-item">
+        <div class="loc-label">Horário</div>
+        <div class="loc-val">Segunda a Sexta<br>Entre em contato para horários disponíveis</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-box reveal">
+    <div class="map-pin-wrap">
+      <span class="map-pin-icon">📍</span>
+    </div>
+    <p>R. 24, 971 – Parque Dez de Novembro<br>Manaus – AM</p>
+    <a href="https://maps.google.com/?q=R.+24,+971+Parque+Dez+de+Novembro+Manaus+AM" target="_blank">
+      Abrir no Google Maps
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <span class="nav-logo-top" style="color:rgba(255,255,255,.35)">Clínica</span>
+        <span class="nav-logo-main" style="color:white">Embrace</span>
+        <span class="nav-logo-sub">Desenvolvimento Infantojuvenil</span>
+      </div>
+      <p>Cuidando do futuro com amor e ciência. Suporte completo para o desenvolvimento infantojuvenil em Manaus, AM.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Especialidades</h4>
+      <a href="#servicos">Terapia Ocupacional</a>
+      <a href="#servicos">Psicologia Infantil</a>
+      <a href="#servicos">Fonoaudiologia</a>
+      <a href="#servicos">Fisioterapia</a>
+      <a href="#servicos">Neuropsicopedagogia</a>
+      <a href="#servicos">Nutrição Infantil</a>
+      <a href="#servicos">Musicoterapia</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <a href="https://wa.me/5592992218597">(92) 99221-8597</a>
+      <a href="#">R. 24, 971 – Parque Dez</a>
+      <a href="#">Manaus – AM</a>
+      <br>
+      <h4 style="margin-top:20px">Redes sociais</h4>
+      <a href="https://instagram.com/embrace_desenvolvimento" target="_blank">Instagram</a>
+      <a href="https://wa.me/5592992218597">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Clínica Embrace. Todos os direitos reservados.</span>
+    <span>Feito com <span class="footer-heart">♥</span> para as famílias de Manaus</span>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/5592992218597" class="wa-btn" target="_blank" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<script>
+// NAV scroll
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Custom cursor
+const cur = document.getElementById('cur');
+const ring = document.getElementById('ring');
+if (cur && ring) {
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function anim() {
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+    rx += (mx - rx) * .12; ry += (my - ry) * .12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(anim);
+  })();
+  document.querySelectorAll('a, button, .service-item').forEach(el => {
+    el.addEventListener('mouseenter', () => { ring.style.width='60px'; ring.style.height='60px'; ring.style.borderColor='var(--rose)'; });
+    el.addEventListener('mouseleave', () => { ring.style.width='36px'; ring.style.height='36px'; });
+  });
+}
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), 80);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(r => obs.observe(r));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
